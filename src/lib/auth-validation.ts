@@ -40,6 +40,14 @@ export type LoginFieldErrors = Partial<Record<LoginField, string>>;
 
 const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
+export const PROFILE_IMAGE_MAX_SIZE_BYTES = 5 * 1024 * 1024;
+export const ALLOWED_PROFILE_IMAGE_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+] as const;
+
 export function isRegistrationRole(value: string): value is RegistrationRole {
   return REGISTRATION_ROLES.some((role) => role.value === value);
 }
@@ -113,6 +121,26 @@ export function validatePassword(value: string): string | undefined {
 
   if (!/[a-z]/.test(value) || !/[A-Z]/.test(value)) {
     return PASSWORD_POLICY_MESSAGE;
+  }
+
+  return undefined;
+}
+
+export function validateProfileImageFile(
+  file: File
+): string | undefined {
+  if (file.size === 0) {
+    return "The selected image is empty.";
+  }
+
+  if (
+    !(ALLOWED_PROFILE_IMAGE_TYPES as readonly string[]).includes(file.type)
+  ) {
+    return "Choose a JPEG, PNG, WEBP, or GIF image.";
+  }
+
+  if (file.size > PROFILE_IMAGE_MAX_SIZE_BYTES) {
+    return "Profile image must be 5 MB or smaller.";
   }
 
   return undefined;

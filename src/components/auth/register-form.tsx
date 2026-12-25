@@ -1,14 +1,22 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import {
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Loader2, UserPlus, X } from "lucide-react";
+import { Check, ImagePlus, Loader2, UserPlus, X } from "lucide-react";
 
 import { AuthQueryError } from "@/components/auth/auth-query-error";
 import { FormAlert } from "@/components/auth/form-alert";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { PasswordInput } from "@/components/auth/password-input";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,14 +27,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { authService } from "@/lib/api/services/auth.service";
 import { clearAuthToken } from "@/lib/api/session";
 import { getPostAuthRedirectPath } from "@/lib/auth-routes";
 import { signIn, signUp } from "@/lib/auth-client";
 import {
+  ALLOWED_PROFILE_IMAGE_TYPES,
   REGISTRATION_ROLES,
   getAuthErrorMessage,
   getPasswordRequirements,
   isRegistrationRole,
+  validateProfileImageFile,
   validateRegistration,
   type RegistrationField,
   type RegistrationFieldErrors,
@@ -34,20 +45,31 @@ import {
 } from "@/lib/auth-validation";
 import { cn } from "@/lib/utils";
 
-type PendingAction = "email" | "google" | null;
+type PendingAction = "email" | "google" | "image" | null;
 
 export function RegisterForm() {
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<RegistrationRole>("patient");
   const [imageUrl, setImageUrl] = useState("");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<RegistrationFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   const isBusy = pendingAction !== null;
   const passwordRequirements = getPasswordRequirements(password);
+
+  useEffect(() => {
+    return () => {
+      if (imagePreviewUrl) {
+        URL.revokeObjectURL(imagePreviewUrl);
+      }
+    };
+  }, [imagePreviewUrl]);
 
   function clearFieldError(field: RegistrationField) {
     setFieldErrors((previous) => {
@@ -59,6 +81,36 @@ export function RegisterForm() {
       delete next[field];
       return next;
     });
+  }
+
+  function clearSelectedImage() {
+    setSelectedImage(null);
+    setImagePreviewUrl(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0] ?? null;
+    event.target.value = "";
+    setFormError(null);
+    clearFieldError("imageUrl");
+
+    if (!file) {
+      clearSelectedImage();
+      return;
+    }
+
+    const error = validateProfileImageFile(file);
+    if (error) {
+      clearSelectedImage();
+      setFieldErrors((previous) => ({ ...previous, imageUrl: error }));
+      return;
+    }
+
+    setSelectedImage(file);
+    setImagePreviewUrl(URL.createObjectURL(file));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -83,16 +135,38 @@ export function RegisterForm() {
       return;
     }
 
-    setPendingAction("email");
-
     try {
       const redirectTo = getPostAuthRedirectPath("/dashboard");
+      let finalImageUrl = imageUrl.trim();
+
+      if (selectedImage) {
+        setPendingAction("image");
+        const uploadResult = await authService.uploadRegistrationImage(
+          selectedImage
+        );
+
+        if (!uploadResult.success) {
+          const uploadError =
+            uploadResult.error.message || "Unable to upload profile image.";
+          setFieldErrors((previous) => ({
+            ...previous,
+            imageUrl: uploadError,
+          }));
+          setFormError("Unable to upload your profile image. Please try again.");
+          setPendingAction(null);
+          return;
+        }
+
+        finalImageUrl = uploadResult.data;
+      }
+
+      setPendingAction("email");
       const payload = {
         name: name.trim(),
         email: email.trim(),
         password,
         role,
-        image: imageUrl.trim() || undefined,
+        image: finalImageUrl || undefined,
         callbackURL: redirectTo,
       };
 
@@ -351,18 +425,78 @@ export function RegisterForm() {
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="register-image-url">
-          Profile image URL
+        <Label htmlFor="register-image-file">
+          Profile photo
           <span className="text-xs font-normal text-muted-foreground">
             (optional)
           </span>
         </Label>
+        <div className="flex flex-wrap items-center gap-3">
+          <Avatar className="size-14">
+            <AvatarImage
+              src={imagePreviewUrl ?? (imageUrl.trim() || undefined)}
+              alt="Selected profile photo"
+            />
+            <AvatarFallback className="text-sm">
+              {(name.trim() || email.trim() || "WC")
+                .split(/\s+/)
+                .map((part) => part[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <div className="flex flex-wrap gap-2">
+            <input
+              ref={fileInputRef}
+              id="register-image-file"
+              name="imageFile"
+              type="file"
+              accept={ALLOWED_PROFILE_IMAGE_TYPES.join(",")}
+              className="sr-only"
+              disabled={isBusy}
+              onChange={handleImageChange}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isBusy}
+              onClick={() => {
+                fileInputRef.current?.click();
+              }}
+            >
+              <ImagePlus className="size-4" aria-hidden="true" />
+              {selectedImage ? "Choose another" : "Choose image"}
+            </Button>
+            {selectedImage ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={isBusy}
+                onClick={() => {
+                  clearSelectedImage();
+                  clearFieldError("imageUrl");
+                }}
+              >
+                <X className="size-4" aria-hidden="true" />
+                Remove
+              </Button>
+            ) : null}
+          </div>
+        </div>
+        {selectedImage ? (
+          <p className="truncate text-xs text-muted-foreground">
+            Selected: {selectedImage.name}
+          </p>
+        ) : null}
         <Input
           id="register-image-url"
           name="imageUrl"
           type="url"
           inputMode="url"
-          placeholder="https://example.com/avatar.jpg"
+          placeholder="Or paste a direct image link (https://...)"
           value={imageUrl}
           onChange={(event) => {
             setImageUrl(event.target.value);
@@ -388,18 +522,23 @@ export function RegisterForm() {
             id="register-image-url-help"
             className="text-xs text-muted-foreground"
           >
-            Paste a direct link to a profile photo, or leave this blank.
+            JPEG, PNG, WEBP, or GIF up to 5 MB. Uploaded images are hosted via
+            ImgBB and take priority over a pasted link.
           </p>
         )}
       </div>
 
       <Button type="submit" size="lg" className="w-full" disabled={isBusy}>
-        {pendingAction === "email" ? (
+        {pendingAction === "email" || pendingAction === "image" ? (
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
         ) : (
           <UserPlus className="size-4" aria-hidden="true" />
         )}
-        {pendingAction === "email" ? "Creating account..." : "Create account"}
+        {pendingAction === "image"
+          ? "Uploading image..."
+          : pendingAction === "email"
+            ? "Creating account..."
+            : "Create account"}
       </Button>
 
       <p className="text-center text-sm text-muted-foreground">

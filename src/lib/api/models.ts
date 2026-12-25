@@ -51,6 +51,12 @@ export interface ProfileImageUploadResult {
   message?: string;
 }
 
+export interface RegistrationImageUploadResponse {
+  success: true;
+  message: string;
+  profileImageUrl: string;
+}
+
 export type AppointmentStatus =
   | "pending"
   | "confirmed"
