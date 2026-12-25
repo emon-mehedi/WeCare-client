@@ -186,7 +186,7 @@ export function Hero() {
           transition={{ duration: 0.65, delay: 0.12, ease: EASE_SETTLE }}
           className="w-full lg:justify-self-end"
         >
-          <div className="relative overflow-hidden rounded-stage border border-brand-800/80 bg-gradient-to-b from-brand-900 to-brand-950 p-6 text-brand-50 shadow-[0_20px_60px_-20px_oklch(0.2_0.04_165/0.55)] sm:p-8">
+          <div className="relative overflow-hidden rounded-stage border border-brand-800/80 bg-gradient-to-b from-emerald-800 to-emerald-900 p-6 text-brand-50 shadow-[0_20px_60px_-20px_oklch(0.2_0.04_165/0.55)] sm:p-8">
             <div className="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-clay-500/15 blur-3xl" aria-hidden="true" />
             <div className="pointer-events-none absolute -bottom-10 -left-8 size-40 rounded-full bg-brand-400/10 blur-3xl" aria-hidden="true" />
             <div className="relative">
