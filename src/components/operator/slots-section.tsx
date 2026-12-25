@@ -87,6 +87,15 @@ function getSlotFeeValue(slot: AppointmentSlot): string {
   return typeof fee === "number" ? String(fee) : "";
 }
 
+function getTomorrowDateInputValue(): string {
+  const now = new Date();
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+  const day = String(tomorrow.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export function OperatorSlotsSection() {
   const {
     execute: loadSlots,
@@ -173,6 +182,10 @@ export function OperatorSlotsSection() {
 
     if (!dateValue) {
       setFormError("Choose a date for this slot.");
+      return;
+    }
+    if (dateValue < getTomorrowDateInputValue()) {
+      setFormError("Slot date must be a future date.");
       return;
     }
     if (!startValue || !endValue) {
@@ -385,6 +398,7 @@ export function OperatorSlotsSection() {
                 name="date"
                 type="date"
                 required
+                min={getTomorrowDateInputValue()}
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
                 disabled={isSubmitting}

@@ -73,7 +73,7 @@ Public variables exposed to the browser are prefixed with `NEXT_PUBLIC_`.
 | --- | --- |
 | `NEXT_PUBLIC_APP_NAME` | Application display name (`WeCare`) |
 | `NEXT_PUBLIC_APP_URL` | Public URL of the frontend |
-| `NEXT_PUBLIC_API_URL` | Backend API base URL, e.g. `https://we-care-server-murex.vercel.app/api` |
+| `NEXT_PUBLIC_API_URL` | Backend API base URL, e.g. `https://we-care-server-rose.vercel.app/api` |
 | `NEXT_PUBLIC_SUPPORT_HOTLINE` | Optional support hotline shown on the contact page |
 | `NEXT_PUBLIC_EMERGENCY_HELPLINE` | Optional emergency helpline shown on the contact page |
 | `NEXT_PUBLIC_MAP_EMBED_URL` | Map embed URL shown on the contact page |
@@ -117,7 +117,7 @@ All backend requests go through `src/lib/api/client.ts` using `NEXT_PUBLIC_API_U
 
 ## Deployment
 
-The project is deployed on Vercel at https://we-care-gamma-bay.vercel.app. Production environment variables are managed in the Vercel dashboard/CLI (`vercel env add <NAME> --environment production`) and are never committed to Git.
+The project is deployed on Vercel at https://we-care-client-nu.vercel.app/. Production environment variables are managed in the Vercel dashboard/CLI (`vercel env add <NAME> --environment production`) and are never committed to Git.
 
 ```bash
 vercel --prod
