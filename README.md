@@ -19,9 +19,9 @@ WeCare is a full-stack, role-based healthcare booking and telehealth management 
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | `admin@caresync.com` | `Admin@1234` |
-| Doctor / Operator | `doctor@wecare.health` | `Doctor@1234` |
-| Patient | `patient@wecare.health` | `Patient@1234` |
+| Admin | `admin@wecare.com` | `NoEntry121` |
+| Doctor / Operator | `operator@wecare.com` | `NoEntry121` |
+| Patient | `patient@wecare.com` | `NoEntry121` |
 
 The operator account has a verified Cardiology doctor profile with upcoming consultation slots. Admin accounts are created internally and cannot be registered publicly.
 
