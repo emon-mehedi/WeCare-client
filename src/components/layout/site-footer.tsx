@@ -7,9 +7,11 @@ import { footerQuickLinks } from "@/lib/navigation";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-brand-900 bg-brand-950 text-brand-50">
-      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
-        <div className="grid gap-10 border-b border-brand-50/15 pb-10 lg:grid-cols-[1.4fr_0.7fr_0.7fr]">
+    <footer className="relative overflow-hidden border-t border-brand-800/80 bg-brand-950 text-brand-50">
+      <div className="pointer-events-none absolute top-0 right-0 size-72 rounded-full bg-brand-600/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-16 left-10 size-56 rounded-full bg-clay-500/10 blur-3xl" aria-hidden="true" />
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
+        <div className="grid gap-10 border-b border-brand-50/12 pb-10 lg:grid-cols-[1.4fr_0.7fr_0.7fr]">
           <div className="flex max-w-md flex-col gap-5">
             <Link
               href="/"
@@ -65,7 +67,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 rounded-panel border border-brand-50/15 bg-brand-900/50 p-5 text-xs leading-6 text-brand-50/70">
+        <div className="mt-8 rounded-panel border border-white/10 bg-white/[0.04] p-5 text-xs leading-6 text-brand-50/72 backdrop-blur-sm">
           <p>
             <span className="font-medium text-brand-50">
               Health disclaimer:

@@ -71,28 +71,28 @@ export function TrustMetrics() {
   return (
     <section
       aria-labelledby="trust-metrics-heading"
-      className="bg-background py-12 sm:py-16"
+      className="py-12 sm:py-16"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         <h2 id="trust-metrics-heading" className="sr-only">
           WeCare trust metrics
         </h2>
 
-        <div className="overflow-hidden rounded-panel border border-border bg-card">
+        <div className="overflow-hidden rounded-panel border border-border/70 bg-card/85 shadow-[0_1px_2px_oklch(0.2_0.02_165/0.03),0_16px_40px_-24px_oklch(0.2_0.02_165/0.14)] backdrop-blur-sm">
           <dl className="grid sm:grid-cols-3">
             {metrics.map((metric, index) => (
               <div
                 key={metric.label}
                 className={cn(
-                  "flex flex-col gap-2 px-5 py-6 sm:px-7 sm:py-7",
+                  "flex flex-col gap-2 px-6 py-7 sm:px-8 sm:py-8",
                   index > 0 &&
-                    "border-t border-border sm:border-t-0 sm:border-l"
+                    "border-t border-border/70 sm:border-t-0 sm:border-l"
                 )}
               >
                 <dt className="text-sm font-medium text-muted-foreground">
                   {metric.label}
                 </dt>
-                <dd className="font-display text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
+                <dd className="font-display text-4xl font-medium tracking-tight text-brand-800 sm:text-5xl">
                   {metric.value !== null ? (
                     metric.value
                   ) : metric.failed ? (

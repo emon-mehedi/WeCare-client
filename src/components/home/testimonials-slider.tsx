@@ -90,17 +90,21 @@ export function TestimonialsSlider() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="border-t border-border bg-secondary/35 py-20 sm:py-24"
+      className="border-t border-border/70 bg-brand-50/30 py-20 sm:py-24"
     >
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
         <div className="max-w-2xl">
+          <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wide text-brand-700">
+            <span className="h-px w-5 bg-brand-400" aria-hidden="true" />
+            From our specialists
+          </p>
           <h2
             id="testimonials-heading"
-            className="font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl"
+            className="font-display text-4xl font-medium tracking-tight text-balance text-foreground sm:text-5xl"
           >
             Testimonials from verified specialists
           </h2>
-          <p className="mt-3 text-base leading-7 text-pretty text-muted-foreground">
+          <p className="mt-4 text-base leading-7 text-pretty text-muted-foreground">
             Real profile notes from specialists listed in the WeCare
             directory, shared here to help you compare care options.
           </p>
@@ -141,7 +145,7 @@ export function TestimonialsSlider() {
               </Button>
             </div>
           ) : !activeSlide ? (
-            <div className="rounded-panel border border-dashed border-border bg-card px-5 py-12 text-center">
+            <div className="rounded-panel border border-dashed border-border/80 bg-card/70 px-5 py-14 text-center shadow-[0_1px_2px_oklch(0.2_0.02_165/0.03)]">
               <p className="font-medium">
                 No specialist notes are published yet.
               </p>
@@ -165,7 +169,7 @@ export function TestimonialsSlider() {
                   setIsPaused(false);
                 }
               }}
-              className="rounded-panel border border-border bg-card p-6 sm:p-8"
+              className="rounded-panel border border-border/70 bg-card/85 p-6 shadow-lift backdrop-blur-sm sm:p-8"
             >
               <div className="flex items-center justify-between gap-4">
                 <Quote

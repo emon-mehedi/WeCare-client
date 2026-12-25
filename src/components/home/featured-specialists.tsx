@@ -35,23 +35,27 @@ export function FeaturedSpecialists() {
   return (
     <section
       aria-labelledby="featured-specialists-heading"
-      className="bg-background py-20 sm:py-24"
+      className="relative py-20 sm:py-24"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col gap-5 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
+            <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wide text-brand-700">
+              <span className="h-px w-5 bg-brand-400" aria-hidden="true" />
+              Specialist directory
+            </p>
             <h2
               id="featured-specialists-heading"
-              className="font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl"
+              className="font-display text-4xl font-medium tracking-tight text-balance text-foreground sm:text-5xl"
             >
               Featured verified specialists
             </h2>
-            <p className="mt-3 text-base leading-7 text-pretty text-muted-foreground">
+            <p className="mt-4 text-base leading-7 text-pretty text-muted-foreground">
               Real specialist profiles from the live WeCare directory, reviewed
               before they appear in search.
             </p>
           </div>
-          <Button asChild variant="outline" className="w-fit">
+          <Button asChild variant="outline" className="w-fit shrink-0">
             <Link href="/specialists">
               Browse all specialists
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -59,7 +63,7 @@ export function FeaturedSpecialists() {
           </Button>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-10">
           {isLoading ? (
             <div
               role="status"
@@ -69,7 +73,7 @@ export function FeaturedSpecialists() {
               {Array.from({ length: 3 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-[30rem] animate-pulse rounded-panel bg-muted"
+                  className="h-[30rem] animate-pulse rounded-panel border border-border/60 bg-muted/70"
                 />
               ))}
               <span className="sr-only">Loading featured specialists...</span>
@@ -102,8 +106,8 @@ export function FeaturedSpecialists() {
               ))}
             </div>
           ) : (
-            <div className="rounded-panel border border-dashed border-border bg-card px-5 py-12 text-center">
-              <p className="font-medium">
+            <div className="rounded-panel border border-dashed border-border/80 bg-card/70 px-5 py-14 text-center shadow-[0_1px_2px_oklch(0.2_0.02_165/0.03)]">
+              <p className="font-medium text-foreground">
                 No verified specialists are published yet.
               </p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">

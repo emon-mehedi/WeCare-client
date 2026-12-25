@@ -134,13 +134,13 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
     `/specialists/${encodeURIComponent(doctor.id)}/book` as Route;
 
   return (
-    <article className="flex h-full flex-col gap-5 rounded-panel border border-border bg-card p-5">
+    <article className="group flex h-full flex-col gap-5 rounded-panel border border-border/70 bg-card/85 p-5 shadow-[0_1px_2px_oklch(0.2_0.02_165/0.03),0_14px_36px_-24px_oklch(0.2_0.02_165/0.14)] backdrop-blur-[2px] transition-all duration-200 ease-settle hover:-translate-y-0.5 hover:border-brand-200/80 hover:shadow-pop">
       <div className="flex items-start gap-4">
-        <Avatar className="size-14 rounded-panel border-border">
+        <Avatar className="size-14 rounded-2xl border border-border/60 shadow-sm">
           {image ? (
             <AvatarImage src={image} alt={name} />
           ) : (
-            <AvatarFallback className="rounded-panel bg-brand-100 text-sm font-semibold text-brand-800">
+            <AvatarFallback className="rounded-2xl bg-brand-100 text-sm font-semibold text-brand-800">
               {getDoctorInitials(name)}
             </AvatarFallback>
           )}
@@ -148,10 +148,10 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-semibold tracking-tight">{name}</h3>
+            <h3 className="text-base font-semibold tracking-tight text-foreground">{name}</h3>
             <DoctorVerificationBadge status={verificationStatus} />
           </div>
-          <p className="mt-1 text-sm font-medium text-brand-800">
+          <p className="mt-1 text-sm font-medium text-brand-700">
             {specialty}
           </p>
           {department ? (
@@ -182,7 +182,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
         </div>
       ) : null}
 
-      <div className="mt-auto flex flex-col gap-4 border-t border-border pt-4">
+      <div className="mt-auto flex flex-col gap-4 border-t border-border/70 pt-4">
         <dl className="grid gap-2.5 text-sm">
           <div className="flex items-center justify-between gap-3">
             <dt className="flex items-center gap-2 text-muted-foreground">
